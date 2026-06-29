@@ -30,13 +30,18 @@ Logged_Customers = {}
 #--------------------------------------------------------------------------------------------------------------------
 # [Functions & Utilities] - Functions and Utitilities to make things easier.
 #--------------------------------------------------------------------------------------------------------------------
-def log_receipt():
+def log_receipt(customerName = None): # we do CustomerName = None so that if there is nothing sent the parameter will be set to None, then the code won't break because we just detect for None and return it.
+    if customerName == None:
+        return
     global Receipt_Number
     
-    Logged_Custom
+    Logged_Custom = customerName
     
     Receipt_Number += 1
     
+def check_customer():
+    customer = customerName_textbox.get()
+    print(customer)
 
 #--------------------------------------------------------------------------------------------------------------------
 # [Gui Setup] - Section for setting up the base of the gui.
@@ -50,6 +55,7 @@ purchase_button.pack()
 customerName_textbox = tk.Entry(root, width=35)
 customerName_textbox.pack(pady=10)
 customerName_textbox.insert("1", "Enter customer name here.")
-
-if customerName_textbox ==
+enter_button = tk.Button(root, text="Enter", width=15, height= 2, command=check_customer)
+enter_button.pack(pady=10)
+#if customerName_textbox ==
 root.mainloop()
