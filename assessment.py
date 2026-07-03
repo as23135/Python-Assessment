@@ -26,7 +26,9 @@ ITEMS = {
 
 Receipt_Number = 0
 
-Logged_Customers = {}
+Logged_Customers = {
+    "test": False
+}
 #--------------------------------------------------------------------------------------------------------------------
 # [Functions & Utilities] - Functions and Utitilities to make things easier.
 #--------------------------------------------------------------------------------------------------------------------
@@ -40,8 +42,17 @@ def log_receipt(customerName = None): # we do CustomerName = None so that if the
     Receipt_Number += 1
     
 def check_customer():
-    customer = customerName_textbox.get()
+    customer = customerName_textbox.get() or None
     print(customer)
+    if customer == None:
+        return
+    
+    if customer not in Logged_Customers:
+        print("NOT FOUND")
+    else:
+        print("FOUND")
+        print(Logged_Customers[customer])
+        
 
 #--------------------------------------------------------------------------------------------------------------------
 # [Gui Setup] - Section for setting up the base of the gui.
@@ -51,7 +62,6 @@ root.title("Party Rentals Inc.")
 
 purchase_button = tk.Button(root, text="Finalize", width=25, height=2, command=log_receipt)
 purchase_button.pack()
-
 customerName_textbox = tk.Entry(root, width=35)
 customerName_textbox.pack(pady=10)
 customerName_textbox.insert("1", "Enter customer name here.")
